@@ -1,0 +1,436 @@
+/* App.css - modernes ToDo-Design */
+
+/* ------------------------------------------------------------------ */
+/* Globales Styling */
+/* ------------------------------------------------------------------ */
+
+/* Globaler Hintergrund und Schrift */
+body {
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec); 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0; 
+  padding: 0;
+  color: #333; 
+}
+
+/* Wrapper für App */
+.app {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* ------------------------------------------------------------------ */
+/* ToDo-Listen Container */
+/* ------------------------------------------------------------------ */
+.todo-list {
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* ------------------------------------------------------------------ */
+/* Task Eingabe (Form) */
+/* ------------------------------------------------------------------ */
+.add-todo-form-container {
+    margin-bottom: 25px;
+    background-color: #f7f7f7;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.add-todo-inputs-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Erlaubt Umbruch auf kleinen Bildschirmen */
+}
+
+.todo-input {
+  flex-grow: 1; /* Nimmt den meisten Platz ein */
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  min-width: 150px;
+}
+
+.todo-input:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.priority-select {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.add-todo-button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #28a745;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  font-weight: 600;
+  flex-shrink: 0; /* Verhindert, dass der Button schrumpft */
+}
+
+.add-todo-button:hover {
+  background-color: #218838;
+}
+
+.add-todo-button:active {
+    transform: scale(0.98);
+}
+
+/* ------------------------------------------------------------------ */
+/* ToDo-Item */
+/* ------------------------------------------------------------------ */
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #ffffff;
+  transition: background-color 0.2s, box-shadow 0.2s;
+  cursor: default; /* Für nicht-gezogene Elemente */
+}
+
+/* Styling für Drag & Drop (wenn Sortierung 'order' ist) */
+.todo-item[style*="cursor: grab"] {
+    cursor: grab !important; 
+}
+.todo-item[style*="cursor: grab"]:active {
+    cursor: grabbing !important;
+}
+
+
+/* Hover-Effekt für Todos */
+.todo-item:hover {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.todo-item-content {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  overflow: hidden; 
+}
+
+.todo-text {
+  flex-grow: 1;
+  margin-left: 15px;
+  font-size: 16px;
+  word-wrap: break-word; 
+  white-space: normal;
+  line-height: 1.4;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #888;
+  opacity: 0.7;
+}
+
+/* Checkbox */
+.todo-checkbox {
+  width: 20px;
+  height: 20px;
+  min-width: 20px; 
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  cursor: pointer;
+  appearance: none; 
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.todo-checkbox:checked {
+  background-color: #007bff;
+  border-color: #007bff;
+  position: relative;
+}
+
+.todo-checkbox:checked::after {
+  content: '✓';
+  color: white;
+  font-size: 14px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ------------------------------------------------------------------ */
+/* Badges und Steuerung */
+/* ------------------------------------------------------------------ */
+
+.todo-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 20px;
+    flex-shrink: 0; 
+}
+
+.badge-container {
+    display: flex;
+    gap: 8px;
+    margin-right: 10px;
+}
+
+.priority-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+}
+
+/* Spezifische Prioritätsfarben */
+.priority-badge[style*="Low"] {
+    background-color: #5cb85c; 
+}
+.priority-badge[style*="Normal"] {
+    background-color: #007bff; 
+}
+.priority-badge[style*="High"] {
+    background-color: #dc3545; 
+}
+
+/* Kategorie-Badge */
+.category-badge {
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #495057;
+    background-color: #ffc107;
+}
+
+
+/* Buttons */
+.action-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.edit-button {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.edit-button:hover {
+    background-color: #e0a800;
+}
+
+.delete-button {
+    background-color: #dc3545;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #c82333;
+}
+
+.save-button {
+    background-color: #28a745;
+    color: white;
+}
+
+.save-button:hover {
+    background-color: #218838;
+}
+
+.cancel-button {
+    background-color: #6c757d;
+    color: white;
+}
+
+.cancel-button:hover {
+    background-color: #5a6268;
+}
+
+/* Edit Mode */
+.edit-input {
+    flex-grow: 1;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.edit-select {
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* NEU: Sortierung */
+/* ------------------------------------------------------------------ */
+
+.todo-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.sort-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sort-controls label {
+    font-weight: 600;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.sort-select {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  cursor: pointer;
+  background-color: #f9f9f9;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Dunkelmodus (Dark Mode) */
+/* ------------------------------------------------------------------ */
+body.dark-mode {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+.todo-list.dark-mode-container {
+  background: #1e1e1e;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.dark-mode-container h1, 
+.dark-mode-container h2,
+.dark-mode-container h3 {
+    color: #f0f0f0;
+}
+
+.dark-mode-container .todo-input,
+.dark-mode-container .priority-select,
+.dark-mode-container .sort-select, /* NEU: Dark Mode für Sortierung */
+.dark-mode-container .edit-input,
+.dark-mode-container .edit-select {
+    background-color: #333;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+.dark-mode-container .sort-controls label {
+    color: #ccc;
+}
+
+
+.dark-mode-container .todo-input::placeholder {
+    color: #888;
+}
+
+.dark-mode-container .todo-item {
+    border-bottom: 1px solid #333;
+    background-color: #1e1e1e !important; 
+}
+
+.dark-mode-container .todo-item.completed .todo-text {
+    color: #888;
+}
+
+.dark-mode-container .todo-item[style*="f0f0f0"] {
+    background-color: #2a2a2a !important; 
+}
+
+.dark-mode-container .add-todo-form-container {
+    background-color: #2a2a2a;
+    box-shadow: inset 0 1px 3px rgba(255, 255, 255, 0.05);
+}
+
+.dark-mode-container .todo-checkbox {
+    border-color: #555;
+}
+
+.dark-mode-container .todo-checkbox:checked {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+
+/* ------------------------------------------------------------------ */
+/* Responsive Design */
+/* ------------------------------------------------------------------ */
+@media (max-width: 600px) {
+  .add-todo-inputs-group {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .todo-input,
+  .priority-select,
+  .add-todo-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  .todo-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+  }
+  
+  .todo-item-content {
+      width: 100%;
+      margin-left: 0;
+  }
+  
+  .todo-text {
+      margin-left: 10px;
+  }
+  
+  .todo-item-actions {
+      width: 100%;
+      justify-content: flex-end;
+      margin-left: 0;
+  }
+
+  /* Anpassung der Sortierung für kleine Bildschirme */
+  .todo-list-header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+  }
+}
